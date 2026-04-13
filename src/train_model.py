@@ -31,4 +31,4 @@ print("Model Score:", model.score(X_test, y_test))
 # Save model
 joblib.dump(model, "../models/covid_model.joblib", compress=3)
 
-print("✅ Model trained & saved successfully!")
+print("Model trained & saved successfully!")
