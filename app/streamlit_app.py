@@ -95,6 +95,11 @@ st.markdown(f"""
     text-align: center;
     border: 1px solid {border_color};
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }}
 .metric-box:hover {{
     transform: translateY(-8px);
