@@ -11,7 +11,10 @@ st.set_page_config(page_title="COVID Forecast Dashboard", page_icon="🧫", layo
 # ------------------ SIDEBAR & THEME ------------------
 # 1. Best Image of COVID-19 at the top of the Sidebar
 try:
-    st.sidebar.image(r"C:\Users\SAINATH\.gemini\antigravity\brain\f07a36ce-61e3-428b-a9f0-aa5e243d36a4\covid_virus_render_1776100659468.png", use_container_width=True)
+    import os
+    BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+    img_path = os.path.join(BASE_DIR, "assets", "covid_image.png")
+    st.sidebar.image(img_path, width="stretch")
 except:
     pass # Falback if image isn't found exactly
 
@@ -156,11 +159,20 @@ st.markdown(f"""
 # ------------------ LOAD DATA ------------------
 @st.cache_resource(show_spinner=False)
 def load_assets():
-    model = joblib.load("../models/covid_model.joblib")
-    df = pd.read_csv("../data/covid_data.csv")
+    import os
+    
+    BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+    
+    model_path = os.path.join(BASE_DIR, "models", "covid_model.joblib")
+    data_path = os.path.join(BASE_DIR, "data", "covid_data.csv")
+
+    model = joblib.load(model_path)
+    df = pd.read_csv(data_path)
+
     df['Date'] = pd.to_datetime(df['Date'], dayfirst=True)
     df = df[['Date', 'Daily Confirmed']]
     df.rename(columns={'Daily Confirmed': 'Cases'}, inplace=True)
+
     return model, df
 
 with st.spinner("Loading AI Model and Data..."):
