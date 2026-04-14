@@ -238,7 +238,7 @@ fig1.update_layout(
     yaxis=dict(showgrid=True, gridcolor=border_color, title="Daily Cases", showline=False),
     hovermode="x unified"
 )
-st.plotly_chart(fig1, use_container_width=True)
+st.plotly_chart(fig1, width="stretch")
 
 # ------------------ ADDITIONAL INTERACTIVE GRAPH (MONTHLY BARS) ------------------
 st.markdown(f"""
@@ -270,7 +270,7 @@ fig3.update_layout(
     coloraxis_showscale=False,
     hovermode="x unified"
 )
-st.plotly_chart(fig3, use_container_width=True)
+st.plotly_chart(fig3, width="stretch")
 
 # ------------------ FORECAST ENGINE ------------------
 last_cases = list(df['Cases'].values[-7:])
@@ -340,7 +340,7 @@ fig2.update_layout(
     legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
 )
 
-st.plotly_chart(fig2, use_container_width=True)
+st.plotly_chart(fig2, width="stretch")
 
 # ------------------ GRID BREAKDOWN & EXPORT ------------------
 if show_table:
@@ -384,5 +384,5 @@ if show_table:
             file_name='covid_forecast_export.csv',
             mime='text/csv',
             type="primary",
-            use_container_width=True
-        )
+            width="stretch"
+        )

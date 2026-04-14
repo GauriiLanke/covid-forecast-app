@@ -15,8 +15,9 @@ It ingests historical data to algorithmically abstract temporal features (Time L
 - **Dynamic Streamlit UI:** A fully interactive frontend featuring Light/Dark modes, hover animations, Plotly graph manipulation, and automated CSV dataset compiling.
 
 ## 🔗 Dataset
-- **Source:** [Johns Hopkins CSSE COVID-19 Dataset](https://github.com/CSSEGISandData/COVID-19)
-- **Filtering:** Chronologically filtered specifically targeting cases originating natively in India.
+- **Source:** [COVID-19 India Dataset on Kaggle](https://www.kaggle.com/datasets/dhamur/covid19-india-dataset)
+- **File Used:** `case_time_series.csv` (Extracted for training the Time-Series forecasting models).
+- **Details:** The dataset contains the daily case time-series chronologically filtered specifically targeting cases originating natively in India.
 
 ## 📁 Project Structure
 ```text
